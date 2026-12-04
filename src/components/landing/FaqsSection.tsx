@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, Minus } from 'lucide-react';
-import { Button } from '../ui';
+import { Plus, Minus, ArrowRight } from 'lucide-react';
 import { PartnersSection } from '../PartnersSection';
+import { PORTAL_LINKS } from '../../constants/links';
 
 interface FaqsSectionProps {
   onOpenContact: () => void;
@@ -18,135 +18,99 @@ export const FaqsSection: React.FC<FaqsSectionProps> = ({ onOpenContact }) => {
   const rwFaqs = [
     {
       id: 1,
-      question: 'Impacto ni iki kandi ese ni uburyo bwo gucunga imiryango ku buntu?',
+      question: 'Impacto ifite plan y’ubuntu?',
       answer:
-        'Yego! Impacto ni uburyo bwuzuye bwo gucunga amakoperative n\'imiryango ku buntu 100%. Butanga ibikoresho byose by\'ingenzi — urutonde rw\'abanyamuryango, ibitabo by\'imari bya Mobile Money, ibiro by\'amabaruwa afite ikirango, kwandika abitabiriye na QR Code, n\'amatora mu mucyo ku buntu.',
+        'Yego. Free Plan ni $0 burundu ku banyamuryango kugeza kuri 30. Growth ni $10/ukwezi, naho Pro ($25/ukwezi) ifite iminsi 30 ku buntu.',
     },
     {
       id: 2,
-      question: 'Ibitabo by\'imari bya Mobile Money bikora bite kuri Impacto?',
+      question: 'Imisanzu ya Mobile Money ikurikiranwa ite?',
       answer:
-        'Impacto itanga igitabo cy\'imari gikurikirana inkunga n\'inkunga z\'abaturage. Abayobozi bashobora kwandika ibikorwa by\'imari byemejwe na nimero ya gihamya (MTN MoMo cyangwa Airtel Money ID), hagamijwe umucyo wa 100%.',
+        'Abacungamari bandika kode y’inyemezabwishyu ya MTN MoMo cyangwa Airtel Money, bagakuramo raporo za Excel cyangwa PDF.',
     },
     {
       id: 3,
-      question: 'Ese mbuga z\'imiryango ziba ziri kuri Google / moteri zishakisha?',
+      question: 'Urubuga rw’umuryango ruboneka he?',
       answer:
-        'Yego! Buri muryango wemejwe uhabwa urubuga rwawo kuri app.impacto.rw/@slug. Uru rubuga rugaragaza ibikorwa bihari, impeshyi z\'inkunga zakusanyijwe, amatangazo, n\'inkunga zose mu buryo bugaragarira buri wese.',
+        'Buri muryango wemejwe uhabwa urubuga kuri app.impacto.rw/@slug rugaragaza intego, amatangazo n’inkunga.',
     },
     {
       id: 4,
-      question: 'Twaba dushobora gutumira abayobozi bacu cyangwa abakozi mu nzego zo mukarere?',
+      question: 'Abayobozi n’abacungamari bagira uburenganzira butandukanye?',
       answer:
-        'Yego rwose. Impacto ifite inshingano zinyuranye: Ubuyobozi bushobora gucunga porogaramu, guhindura ibitabo by\'imari, no gutangaza amakuru, mu gihe abanyamuryango basanzwe bashobora kwerekana ko bahari bakokesheje QR code, cyangwa bagatunganya ibijyanye n\'amatora.',
+        'Yego. Ushobora guha buri wese uruhare rwa Admin, Accountant cyangwa Member, kandi abanyamuryango bakoresha QR code mu nama.',
     },
     {
       id: 5,
-      question: 'Agasanduku ko kwandikisha abantu hakoreshejwe QR kodi ni iki?',
+      question: 'Bigenda bite igihe igerageza rya Pro rirangiye?',
       answer:
-        'Kugira ngo hemezwe ko inama rusange cyangwa amahugurwa byabayeho koko, abayobozi bashobora kurema QR kodi yihariye. Abanyamuryango bascaninga iyo kodi bakoresheje terefone zabo kugira ngo bandikwe ku rutonde rw\'ababonetse.',
-    },
-    {
-      id: 6,
-      question: 'Twakorera gute ihererekanya ry\'ifatabuguzi?',
-      answer:
-        'Ushobora guhindura ifatabuguzi mu buryo bworoshye unyuze ku kiganiro cy\'Igenamiterere ryawe. Ifatabuguzi ryishyurwa buri kwezi (agaciro mu mafaranga y\'u Rwanda - RWF kaboneka mu buryo bworoshye), kandi umwanya wo kubika ukaba wagera kuri 20GB ku rwego rwa Pro.',
-    },
-    {
-      id: 7,
-      question: 'Impacto yaba ifasha gukoresha indimi zinyuranye?',
-      answer:
-        'Yego kaboneka! urubuga ndetse n\'ibikorwa byarwo byose bikorwa mu ndimi eshatu: Ikinyarwanda (RW), Icyongereza (EN), ndetse n\'Igifaransa (FR), byorohereza abakozi gukora mu rurimi rwo guhitamo kwabo.',
+        'Nta makuru asibwa—amakuru yawe akomeza kubikwa mu mutekano mu buryo bwo kuyasoma gusa. Sisitemu ikora mu Kinyarwanda, Icyongereza n’Igifaransa.',
     },
   ];
 
   const frFaqs = [
     {
       id: 1,
-      question: 'Qu\'est-ce qu\'Impacto et est-ce un système de gestion d\'organisation gratuit ?',
+      question: 'Existe-t-il un plan gratuit sur Impacto ?',
       answer:
-        'Impacto est un système complet et 100% gratuit de gestion d\'organisation conçu pour les coopératives, les ONG et les associations communautaires. Tous les modules essentiels — répertoires des membres, registres Mobile Money, studio de lettres à en-tête, pointage QR et vote numérique — sont inclus gratuitement.',
+        'Oui. Le Plan Gratuit est à $0 à vie jusqu’à 30 membres. Passez à Growth ($10/mois) ou essayez Pro ($25/mois) gratuitement pendant 30 jours.',
     },
     {
       id: 2,
-      question: 'Comment fonctionnent les registres Mobile Money sur Impacto ?',
+      question: 'Comment fonctionne le suivi Mobile Money ?',
       answer:
-        'Impacto propose un registre manuel et numérique auditable qui suit les campagnes de dons et le soutien local. Les administrateurs peuvent enregistrer les transactions vérifiées par rapport aux références de paiement officielles (MTN MoMo ou Airtel Money ID).',
+        'Enregistrez chaque paiement avec sa référence MTN MoMo ou Airtel Money et exportez vos états financiers en Excel ou PDF.',
     },
     {
       id: 3,
-      question: 'Les pages publiques sous @slug sont-elles indexées par les moteurs de recherche ?',
+      question: 'Où sont hébergées les pages publiques des organisations ?',
       answer:
-        'Oui ! Chaque espace de travail vérifié reçoit un profil public sur app.impacto.rw/@slug. Cette page présente les programmes civiques actifs, les jalons de campagne en temps réel, les annonces publiques et un mur de donateurs.',
+        'Chaque organisation reçoit une page dédiée sur app.impacto.rw/@slug pour publier ses objectifs, annonces et certificats vérifiables.',
     },
     {
       id: 4,
-      question: 'Pouvons-nous inviter les membres de notre conseil d\'administration et nos agents de terrain ?',
+      question: 'Peut-on séparer les accès Admin, Comptable et Membre ?',
       answer:
-        'Absolument. Impacto dispose de rôles granulaires : les administrateurs peuvent coordonner les programmes, modifier les registres et publier des bulletins d\'information, tandis que les membres peuvent s\'enregistrer avec des codes QR.',
+        'Oui. Chaque membre reçoit un rôle précis avec émargement par QR code en réunion et votes sécurisés.',
     },
     {
       id: 5,
-      question: 'Qu\'est-ce que le registre de présence par QR Code ?',
+      question: 'Mes données sont-elles conservées après l’essai Pro ?',
       answer:
-        'Pour vérifier les réunions physiques et les sessions de formation, les administrateurs peuvent générer des codes QR spécifiques. Les membres scannent simplement le code avec leur appareil mobile pour signer le registre de présence.',
-    },
-    {
-      id: 6,
-      question: 'Comment pouvons-nous mettre à niveau notre abonnement ?',
-      answer:
-        'Vous pouvez effectuer la transition entre les plans dans vos paramètres d\'administration. Les abonnements sont facturés mensuellement (avec des prix convertis en Francs Rwandais - RWF).',
-    },
-    {
-      id: 7,
-      question: 'Impacto prend-il en charge la traduction multilingue ?',
-      answer:
-        'Oui ! La plateforme et les processus de travail sont entièrement traduits pour prendre en charge l\'anglais, le français (FR) et le kinyarwanda (RW).',
+        'Oui, aucune donnée n’est supprimée : vos dossiers restent accessibles en lecture seule. La plateforme est disponible en EN, FR et RW.',
     },
   ];
 
   const enFaqs = [
     {
       id: 1,
-      question: 'What is Impacto and is it really a free organization management system?',
+      question: 'Is there a free plan on Impacto?',
       answer:
-        'Yes! Impacto is a complete, 100% free organization management system designed specifically for cooperatives, NGOs, and community associations. It provides all core modules — from member directories and Mobile Money dues to official letterhead document studios, dynamic QR attendance, and democratic voting — completely free forever.',
+        'Yes. The Free Plan is $0 forever for up to 30 members. Upgrade to Growth ($10/mo) or start a 30-day free trial of Pro ($25/mo) anytime.',
     },
     {
       id: 2,
-      question: 'How do Mobile Money ledgers work on Impacto?',
+      question: 'How does Mobile Money tracking work?',
       answer:
-        'Impacto provides an auditable manual and digital ledger that tracks donor campaigns and local support. Administrators can log transactions, verified against official payment references (such as MTN MoMo or Airtel Money receipt IDs), ensuring 100% transparency in local fundraising.',
+        'Record dues against MTN MoMo or Airtel Money receipt IDs and export audit-ready financial statements to Excel or PDF.',
     },
     {
       id: 3,
-      question: 'Are the public organization pages under @slug search-engine indexed?',
+      question: 'Where do public organization profiles live?',
       answer:
-        'Yes! Every verified workspace receives a public profile at app.impacto.rw/@slug. This public page showcases active civic programs, real-time campaign milestones, public announcements, and a donor wall to securely verify impact to the community and global partners.',
+        'Every verified organization gets a public page at app.impacto.rw/@slug showcasing goals, updates, and verifiable certificates.',
     },
     {
       id: 4,
-      question: 'Can we invite our board members and field workers into the workspace?',
+      question: 'Can we assign separate roles for Admins, Accountants, and Members?',
       answer:
-        'Absolutely. Impacto has granular roles: Workspace Administrators can coordinate programs, edit ledger books, and publish news bulletins, while Field Members can check-in on-site using QR codes, upload documents, and participate in votes and decisions.',
+        'Yes. Role permissions separate treasury, admin, and member access, including QR attendance check-in and secret ballot voting.',
     },
     {
       id: 5,
-      question: 'What is the QR Attendance Register capability?',
+      question: 'What happens when a Pro trial ends, and what languages are supported?',
       answer:
-        'To verify physical community meetings and cooperative training sessions, admins can dynamically generate session-specific QR codes. Members simply scan the code with their mobile devices to sign the attendance log with a verified date stamp, keeping community operations honest and auditable.',
-    },
-    {
-      id: 6,
-      question: 'How can we upgrade our workspace subscription plan?',
-      answer:
-        'You can seamlessly transition between plans inside your Admin Panel Settings. Subscriptions are billed monthly (with approximate prices shown in Rwandan Francs - RWF), and storage scales up to 20GB on our Pro tier with priority technical support.',
-    },
-    {
-      id: 7,
-      question: 'Does Impacto support multi-language translation?',
-      answer:
-        'Yes! The core platform and workflows are fully localized to support English, French (FR), and Kinyarwanda (RW), ensuring field coordinators and community groups can operate in their language of choice.',
+        'Your records are never deleted—they remain preserved in read-only mode. Impacto supports English, French, and Kinyarwanda.',
     },
   ];
 
@@ -155,46 +119,51 @@ export const FaqsSection: React.FC<FaqsSectionProps> = ({ onOpenContact }) => {
   return (
     <section
       id="faqs"
-      className="py-20 bg-white dark:bg-slate-900 border-t border-gray-150 dark:border-slate-800 px-6"
+      className="min-h-[100dvh] flex flex-col justify-center pt-18 pb-8 bg-white dark:bg-slate-900 px-6"
     >
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12 select-none">
-          <span className="text-[10px] font-mono tracking-widest text-emerald-600 dark:text-emerald-400 block uppercase font-bold">
+      <div className="max-w-4xl mx-auto w-full">
+        <div className="text-center max-w-xl mx-auto mb-7 select-none">
+          <p className="text-xs font-semibold text-[#156c45] dark:text-emerald-400">
             {t('landing.faq_badge')}
-          </span>
-          <h2 className="text-2xl md:text-3xl font-bold font-display mt-1 text-gray-950 dark:text-white uppercase leading-tight">
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold font-display mt-1 text-slate-950 dark:text-white tracking-tight">
             {t('landing.faq_title')}
           </h2>
-          <p className="text-xs text-gray-500 mt-2 max-w-md mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5">
             {t('landing.faq_desc')}
           </p>
         </div>
 
-        {/* FAQ Accordion List */}
-        <div className="flex flex-col gap-4">
+        {/* FAQ Accordion List (all collapsed by default) */}
+        <div className="flex flex-col gap-2">
           {faqsData.map((faq, index) => {
             const isOpen = expandedFaq === index;
             return (
               <div
                 key={faq.id}
-                className="border border-gray-200 dark:border-slate-800 rounded-2xl bg-white dark:bg-slate-900 overflow-hidden transition-all duration-150 shadow-xs"
+                className={`rounded-xl bg-[#F8FAFC] dark:bg-slate-950 overflow-hidden transition-shadow duration-150 ${
+                  isOpen
+                    ? 'shadow-md shadow-slate-900/8 dark:shadow-black/50'
+                    : 'shadow-xs hover:shadow-sm'
+                }`}
               >
                 <button
+                  type="button"
                   onClick={() => setExpandedFaq(isOpen ? null : index)}
-                  className="w-full flex items-center justify-between p-5 text-left font-display font-bold text-xs md:text-sm text-gray-950 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition duration-150 focus:outline-none cursor-pointer"
+                  className="w-full flex items-center justify-between px-5 py-3.5 text-left font-display font-bold text-xs sm:text-sm text-slate-950 dark:text-white hover:bg-slate-100/70 dark:hover:bg-slate-900/70 transition-colors cursor-pointer"
                 >
                   <span>{faq.question}</span>
-                  <span className="ml-4 shrink-0 p-1 bg-slate-50 dark:bg-slate-800 rounded-full border border-gray-150 dark:border-slate-700">
+                  <span className="ml-4 shrink-0 text-slate-400">
                     {isOpen ? (
-                      <Minus className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <Minus className="h-4 w-4 text-[#156c45] dark:text-emerald-400" />
                     ) : (
-                      <Plus className="h-3.5 w-3.5 text-gray-400 dark:text-slate-400 shrink-0" />
+                      <Plus className="h-4 w-4" />
                     )}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs text-gray-600 dark:text-slate-300 leading-relaxed border-t border-gray-100 dark:border-slate-800 bg-slate-50/20 dark:bg-slate-950/40">
+                  <div className="px-5 pb-3.5 pt-2 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200/70 dark:border-slate-800">
                     {faq.answer}
                   </div>
                 )}
@@ -204,25 +173,33 @@ export const FaqsSection: React.FC<FaqsSectionProps> = ({ onOpenContact }) => {
         </div>
 
         {/* Partners Section */}
-        <div className="mt-12">
+        <div className="mt-7">
           <PartnersSection />
         </div>
 
-        {/* Still have questions? Block */}
-        <div className="mt-12 bg-emerald-50/50 dark:bg-slate-900/60 border border-emerald-100/80 dark:border-slate-800 p-8 rounded-3xl text-center max-w-xl mx-auto select-none animate-in fade-in slide-in-from-bottom-4 duration-300">
-          <h3 className="font-display font-extrabold text-base text-slate-900 dark:text-white">
-            {t('landing.contact_box_title')}
+        {/* Closing High-Intent Conversion Banner */}
+        <div className="mt-7 bg-[#0F172A] dark:bg-slate-950 p-6 sm:p-7 rounded-2xl text-center shadow-xl shadow-slate-950/20 dark:shadow-black/60">
+          <h3 className="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight max-w-lg mx-auto text-balance">
+            {t('landing.closing_title')}
           </h3>
-          <p className="text-xs text-gray-500 dark:text-slate-400 mt-2 leading-relaxed">
-            {t('landing.contact_box_desc')}
+          <p className="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-md mx-auto">
+            {t('landing.closing_desc')}
           </p>
-          <div className="mt-5">
-            <Button
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={PORTAL_LINKS.SIGN_UP}
+              className="inline-flex items-center gap-2 bg-[#156c45] hover:bg-emerald-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition-colors shadow-md shadow-emerald-950/25"
+            >
+              <span>{t('landing.closing_cta')}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+            <button
+              type="button"
               onClick={onOpenContact}
-              className="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-2.5 rounded-xl transition cursor-pointer"
+              className="inline-flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-slate-100 shadow-md font-semibold text-xs px-5 py-2.5 rounded-xl transition-colors cursor-pointer"
             >
               {t('landing.contact_box_btn')}
-            </Button>
+            </button>
           </div>
         </div>
       </div>

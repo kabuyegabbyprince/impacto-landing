@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from '../components/landing/Navbar';
 import { HeroSection } from '../components/landing/HeroSection';
 import { FeatureBentoGrid } from '../components/landing/FeatureBentoGrid';
+import { GoLiveStepsSection } from '../components/landing/GoLiveStepsSection';
 import { OrgDiscoveryFeed } from '../components/landing/OrgDiscoveryFeed';
 import { PricingSection } from '../components/landing/PricingSection';
 import { FaqsSection } from '../components/landing/FaqsSection';
@@ -34,8 +35,9 @@ export const LandingPage: React.FC = () => {
       <main className="flex-1">
         <HeroSection />
         <FeatureBentoGrid />
-        <OrgDiscoveryFeed />
+        <GoLiveStepsSection />
         <PricingSection />
+        <OrgDiscoveryFeed />
         <FaqsSection onOpenContact={() => setContactModalOpen(true)} />
       </main>
 

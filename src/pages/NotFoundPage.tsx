@@ -277,7 +277,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ missingSlug }) => {
               >
                 {copy.lookupLabel}
               </label>
-              <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus-within:border-[#156c45] dark:focus-within:border-emerald-500 rounded-xl p-1 shadow-3xs transition-colors">
+              <div className="flex items-center bg-white dark:bg-slate-900 rounded-xl p-1 shadow-sm focus-within:shadow-lg focus-within:shadow-emerald-950/10 dark:shadow-black/40 transition-shadow">
                 <Search className="h-4 w-4 text-slate-400 ml-2.5 shrink-0" />
                 <input
                   id="notfound-verify-input"
@@ -300,10 +300,10 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ missingSlug }) => {
 
           {/* Right Directory Card Column */}
           <div className="lg:col-span-5">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-xs space-y-5">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-xl shadow-slate-900/8 dark:shadow-black/50 space-y-5">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-9 w-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 text-[#156c45] dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <div className="h-9 w-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 shadow-xs text-[#156c45] dark:text-emerald-400 flex items-center justify-center shrink-0">
                     <Compass className="h-4.5 w-4.5" />
                   </div>
                   <div>
@@ -321,7 +321,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ missingSlug }) => {
               <div className="space-y-2.5">
                 <Link
                   to="/"
-                  className="group flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-emerald-500/40 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-all"
+                  className="group flex items-start justify-between gap-3 p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-950/60 shadow-2xs hover:shadow-md hover:bg-white dark:hover:bg-slate-800/80 transition-all"
                 >
                   <div>
                     <span className="font-display font-bold text-xs text-slate-900 dark:text-white group-hover:text-[#156c45] dark:group-hover:text-emerald-400 transition-colors">
@@ -336,7 +336,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ missingSlug }) => {
 
                 <Link
                   to="/verify"
-                  className="group flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-emerald-500/40 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-all"
+                  className="group flex items-start justify-between gap-3 p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-950/60 shadow-2xs hover:shadow-md hover:bg-white dark:hover:bg-slate-800/80 transition-all"
                 >
                   <div>
                     <span className="font-display font-bold text-xs text-slate-900 dark:text-white group-hover:text-[#156c45] dark:group-hover:text-emerald-400 transition-colors">
@@ -351,7 +351,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ missingSlug }) => {
 
                 <a
                   href={PORTAL_LINKS.SIGN_IN}
-                  className="group flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 hover:border-emerald-500/40 hover:bg-emerald-50/40 dark:hover:bg-emerald-950/20 transition-all"
+                  className="group flex items-start justify-between gap-3 p-3.5 rounded-xl bg-slate-50/70 dark:bg-slate-950/60 shadow-2xs hover:shadow-md hover:bg-white dark:hover:bg-slate-800/80 transition-all"
                 >
                   <div>
                     <span className="font-display font-bold text-xs text-slate-900 dark:text-white group-hover:text-[#156c45] dark:group-hover:text-emerald-400 transition-colors">

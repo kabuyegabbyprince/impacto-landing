@@ -416,7 +416,7 @@ export const CertificateVerifyPage: React.FC = () => {
 
         {/* SEARCH BAR */}
         <form onSubmit={handleSearchSubmit} className="print:hidden w-full max-w-xl mb-10">
-          <div className="relative flex items-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus-within:border-[#156c45] dark:focus-within:border-emerald-500 shadow-xs transition-colors p-1.5">
+          <div className="relative flex items-center rounded-2xl bg-white dark:bg-slate-900 shadow-md focus-within:shadow-xl focus-within:shadow-emerald-950/10 dark:shadow-black/45 transition-shadow p-1.5">
             <div className="pl-3 text-slate-400">
               <Search className="h-5 w-5" />
             </div>
@@ -462,7 +462,7 @@ export const CertificateVerifyPage: React.FC = () => {
         {hasSearched && (
           <div className="w-full max-w-2xl">
             {isLoading ? (
-              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center flex flex-col items-center shadow-xs">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center flex flex-col items-center shadow-lg shadow-slate-900/6 dark:shadow-black/45">
                 <div className="h-9 w-9 animate-spin rounded-full border-[3px] border-[#156c45] border-t-transparent mb-4" />
                 <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white">
                   {copy.validatingTitle}
@@ -473,7 +473,7 @@ export const CertificateVerifyPage: React.FC = () => {
               </div>
             ) : certificate ? (
               /* VERIFIED CREDENTIAL DOSSIER */
-              <article className="bg-white dark:bg-slate-900 rounded-2xl border border-emerald-500/35 dark:border-emerald-500/30 shadow-sm overflow-hidden">
+              <article className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl shadow-emerald-950/12 dark:shadow-black/60 overflow-hidden">
                 {/* Status Banner */}
                 <div className="bg-[#156c45] dark:bg-emerald-800 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
@@ -545,7 +545,7 @@ export const CertificateVerifyPage: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="mt-5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800">
+                    <div className="mt-5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 shadow-xs">
                       <span className="text-[10px] uppercase font-mono text-slate-400 font-bold block mb-1">
                         {copy.certTitleLabel}
                       </span>
@@ -565,7 +565,7 @@ export const CertificateVerifyPage: React.FC = () => {
                     <span className="text-[10px] uppercase font-mono tracking-widest text-slate-400 font-bold block mb-2.5">
                       {copy.issuingOrgLabel}
                     </span>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/25 shadow-sm">
                       <div className="flex items-center gap-3.5 min-w-0">
                         {org?.logo_url && !orgLogoError ? (
                           <img
@@ -573,7 +573,7 @@ export const CertificateVerifyPage: React.FC = () => {
                             alt={org.name}
                             referrerPolicy="no-referrer"
                             onError={() => setOrgLogoError(true)}
-                            className="h-12 w-12 rounded-xl object-contain bg-white p-1 border border-emerald-200 dark:border-emerald-800 shrink-0"
+                            className="h-12 w-12 rounded-xl object-contain bg-white p-1 shadow-xs shrink-0"
                           />
                         ) : (
                           <div className="h-12 w-12 rounded-xl bg-[#156c45] text-white flex items-center justify-center shrink-0">
@@ -614,7 +614,7 @@ export const CertificateVerifyPage: React.FC = () => {
 
                   {/* Metadata Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
-                    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl shadow-xs">
                       <span className="text-[10px] uppercase font-mono text-slate-400 font-bold block">
                         {copy.issueDateLabel}
                       </span>
@@ -623,7 +623,7 @@ export const CertificateVerifyPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl shadow-xs">
                       <span className="text-[10px] uppercase font-mono text-slate-400 font-bold block">
                         {copy.statusLabel}
                       </span>
@@ -632,7 +632,7 @@ export const CertificateVerifyPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl shadow-xs">
                       <span className="text-[10px] uppercase font-mono text-slate-400 font-bold block">
                         {copy.signatoryLabel}
                       </span>
@@ -646,7 +646,7 @@ export const CertificateVerifyPage: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200/70 dark:border-slate-800">
+                    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/40 rounded-xl shadow-xs">
                       <span className="text-[10px] uppercase font-mono text-slate-400 font-bold block">
                         {copy.serialLabel}
                       </span>
@@ -673,8 +673,8 @@ export const CertificateVerifyPage: React.FC = () => {
               </article>
             ) : (
               /* NOT FOUND STATE */
-              <div className="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-900/60 shadow-xs p-8 text-center">
-                <div className="h-14 w-14 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-4">
+              <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl shadow-rose-950/10 dark:shadow-black/50 p-8 text-center">
+                <div className="h-14 w-14 rounded-2xl bg-rose-50 dark:bg-rose-950/50 shadow-sm text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-4">
                   <XCircle className="h-7 w-7" />
                 </div>
                 <h2 className="font-display text-lg font-extrabold text-slate-900 dark:text-white">

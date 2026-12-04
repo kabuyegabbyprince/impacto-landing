@@ -21,8 +21,8 @@ export const PartnersSection: React.FC = () => {
   ];
 
   return (
-    <div className="py-8 px-6 bg-slate-50/60 dark:bg-slate-900/40 border border-slate-200/60 dark:border-slate-800/80 rounded-2xl">
-      <div className="text-center mb-6">
+    <div className="py-5 px-6 bg-slate-50/70 dark:bg-slate-950/70 rounded-2xl shadow-sm dark:shadow-black/35">
+      <div className="text-center mb-4">
         <p className="text-[11px] font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold">
           Built in alignment with Rwandan regulatory frameworks and mobile money rails
         </p>
@@ -32,7 +32,7 @@ export const PartnersSection: React.FC = () => {
         {partners.map((partner) => (
           <div
             key={partner.name}
-            className="h-14 px-4 py-2 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center grayscale hover:grayscale-0 opacity-80 hover:opacity-100 transition duration-300 w-full max-w-[200px]"
+            className="h-14 px-4 py-2 bg-white dark:bg-slate-800/80 rounded-xl shadow-xs hover:shadow-md flex items-center justify-center grayscale hover:grayscale-0 opacity-80 hover:opacity-100 transition duration-300 w-full max-w-[200px]"
             title={partner.name}
           >
             <img

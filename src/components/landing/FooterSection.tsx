@@ -29,118 +29,112 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               <circle cx="65" cy="65" r="25" stroke="currentColor" strokeWidth="8" />
               <polygon points="53,48 47,48 50,42" fill="#F59E0B" />
             </svg>
-            <span className="font-display font-extrabold text-lg tracking-tight text-white uppercase">
+            <span className="font-display font-extrabold text-lg tracking-tight text-white">
               IMPACT<span className="text-emerald-500 font-black">O</span>
             </span>
           </div>
           <p className="text-xs text-slate-400 leading-relaxed">
-            Equipping registered Rwandan cooperatives, local forest initiatives, and social welfare
-            organizations with beautiful workspaces that verify impact digitally.
+            {t('landing.footer_desc')}
           </p>
-          <span className="text-[10px] font-semibold text-slate-500 font-mono uppercase tracking-wide">
-            Kigali Office • Rwanda
+          <span className="text-[11px] font-mono text-slate-500">
+            Kigali Office · Rwanda
           </span>
         </div>
 
-        {/* Module Links */}
+        {/* Platform Solutions Links */}
         <div className="flex flex-col gap-3">
-          <span className="text-xs font-bold text-white uppercase tracking-wider font-display">
-            Core Modules
+          <span className="text-xs font-bold text-white font-display">
+            Platform
           </span>
           <ul className="text-xs text-slate-400 flex flex-col gap-2 font-medium">
             <li>
-              <a href={PORTAL_LINKS.SIGN_IN} className="hover:text-white transition">
-                Member CRM Directory
+              <a href="#solution-momo" className="hover:text-white transition-colors">
+                Mobile Money Dues &amp; Ledgers
               </a>
             </li>
             <li>
-              <a href={PORTAL_LINKS.SIGN_IN} className="hover:text-white transition">
-                Mobile Money Ledgers
+              <a href="#solution-members" className="hover:text-white transition-colors">
+                Member Directory &amp; Roles
               </a>
             </li>
             <li>
-              <a href={PORTAL_LINKS.SIGN_IN} className="hover:text-white transition">
-                QR Attendance Registers
+              <a href="#solution-office" className="hover:text-white transition-colors">
+                Official Letters &amp; Certificates
               </a>
             </li>
             <li>
-              <a href={PORTAL_LINKS.SIGN_IN} className="hover:text-white transition">
-                Annual Report Compiler
+              <a href="#solution-tasks" className="hover:text-white transition-colors">
+                Tasks, Events &amp; Goals
               </a>
             </li>
             <li>
-              <a href={PORTAL_LINKS.SIGN_IN} className="hover:text-white transition">
-                Interactive Goals Tracker
+              <a href="#solution-voting" className="hover:text-white transition-colors">
+                Digital Voting &amp; Quorum
               </a>
-            </li>
-            <li>
-              <Link to="/verify" className="text-emerald-400 font-bold hover:text-emerald-300 transition flex items-center gap-1.5 mt-1">
-                <span>Verify Certificate & ID</span>
-                <span className="text-[9px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 rounded border border-emerald-500/30 font-mono">PUBLIC</span>
-              </Link>
             </li>
           </ul>
         </div>
 
-        {/* Platform Directory Links */}
+        {/* Get Started & Verification Links */}
         <div className="flex flex-col gap-3">
-          <span className="text-xs font-bold text-white uppercase tracking-wider font-display">
-            Verified Directory
+          <span className="text-xs font-bold text-white font-display">
+            Workspace &amp; Verification
           </span>
           <ul className="text-xs text-slate-400 flex flex-col gap-2 font-medium">
             <li>
-              <a href="#discovery" className="hover:text-white transition">
-                Environments & Forestry
+              <a href={PORTAL_LINKS.SIGN_UP} className="text-emerald-400 font-bold hover:text-emerald-300 transition-colors">
+                Register Organization Free
               </a>
             </li>
             <li>
-              <a href="#discovery" className="hover:text-white transition">
-                Education & Mentorship
+              <a href={PORTAL_LINKS.SIGN_IN} className="hover:text-white transition-colors">
+                Sign In (app.impacto.rw)
               </a>
             </li>
             <li>
-              <a href="#discovery" className="hover:text-white transition">
-                Health Care Cooperatives
+              <a href="#how-it-works" className="hover:text-white transition-colors">
+                3-Minute Setup Guide
               </a>
             </li>
             <li>
-              <a href="#discovery" className="hover:text-white transition">
-                Social Action & Welfare
+              <a href="#pricing" className="hover:text-white transition-colors">
+                Plans &amp; Pricing
               </a>
             </li>
             <li>
-              <a href="#discovery" className="hover:text-white transition">
-                Enterprise Cooperatives
-              </a>
+              <Link to="/verify" className="text-emerald-400 font-semibold hover:text-emerald-300 transition-colors">
+                Verify Certificate &amp; ID
+              </Link>
             </li>
           </ul>
         </div>
 
         {/* Contact Col */}
         <div className="flex flex-col gap-3">
-          <span className="text-xs font-bold text-white uppercase tracking-wider font-display">
+          <span className="text-xs font-bold text-white font-display">
             Get Support
           </span>
           <p className="text-xs text-slate-400 leading-relaxed font-medium">
-            {t('landing.footer_desc')}
+            Onboarding assistance in Kinyarwanda, English, and French.
           </p>
           <button
+            type="button"
             onClick={onOpenContact}
-            className="mt-1 w-full bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold py-2 px-3 rounded-xl transition duration-150 transform hover:scale-[1.02] text-center cursor-pointer select-none"
+            className="mt-1 w-full bg-[#156c45] hover:bg-emerald-600 text-white text-xs font-bold py-2.5 px-3 rounded-xl transition-colors text-center cursor-pointer"
           >
             {t('landing.footer_btn')}
           </button>
           <div className="flex flex-col gap-1.5 mt-1 text-xs font-mono">
             <a
               href={`mailto:${PORTAL_LINKS.CONTACT_SUPPORT_EMAIL}`}
-              className="font-bold text-emerald-400 hover:text-emerald-300 transition flex items-center gap-1.5"
+              className="font-bold text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1.5"
             >
               <Mail className="h-3.5 w-3.5 shrink-0" />
               <span>{PORTAL_LINKS.CONTACT_SUPPORT_EMAIL}</span>
             </a>
             <a
               href={`tel:${PORTAL_LINKS.CONTACT_SUPPORT_PHONE}`}
-              className="font-bold text-slate-300 hover:text-emerald-400 transition flex items-center gap-1.5"
+              className="font-bold text-slate-300 hover:text-emerald-400 transition-colors flex items-center gap-1.5"
             >
               <Phone className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
               <span>Tel: {PORTAL_LINKS.CONTACT_SUPPORT_PHONE}</span>
@@ -149,35 +143,36 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               href={`https://wa.me/250${PORTAL_LINKS.CONTACT_SUPPORT_PHONE.startsWith('0') ? PORTAL_LINKS.CONTACT_SUPPORT_PHONE.slice(1) : PORTAL_LINKS.CONTACT_SUPPORT_PHONE}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-slate-300 hover:text-emerald-400 transition flex items-center gap-1.5"
+              className="font-bold text-slate-300 hover:text-emerald-400 transition-colors flex items-center gap-1.5"
             >
               <MessageCircle className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
               <span>WhatsApp: {PORTAL_LINKS.CONTACT_SUPPORT_PHONE}</span>
             </a>
           </div>
-          <p className="text-[10px] text-slate-500 leading-relaxed font-medium">
-            Multi-language support available in Kinyarwanda, English, and French.
-          </p>
         </div>
       </div>
 
       {/* Lower copyright row */}
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-slate-500">
-        <p>© 2026 Virellix Inc. All rights reserved. Registered trademark under Rwanda RDB.</p>
-        <div className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-wider">
+        <p>© 2026 Virellix Inc. All rights reserved. Impacto Organization Management Platform.</p>
+        <div className="flex flex-wrap items-center gap-4 font-mono text-[11px]">
           <button
+            type="button"
             onClick={onOpenTerms}
-            className="hover:text-emerald-400 underline transition cursor-pointer"
+            className="hover:text-emerald-400 underline transition-colors cursor-pointer"
           >
             Terms of Service
           </button>
           <button
+            type="button"
             onClick={onOpenPrivacy}
-            className="hover:text-emerald-400 underline transition cursor-pointer"
+            className="hover:text-emerald-400 underline transition-colors cursor-pointer"
           >
             Privacy Policy
           </button>
-          <span>Rwandan SaaS Protocol</span>
+          <a href="#discovery" className="hover:text-emerald-400 transition-colors">
+            Android App
+          </a>
         </div>
       </div>
     </footer>

@@ -175,8 +175,8 @@ export const OrgPublicPage: React.FC = () => {
   if (!isAllowedToView) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-2xl p-8 text-center shadow-xl flex flex-col items-center gap-5">
-          <div className="h-16 w-16 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/10 text-amber-500 rounded-3xl flex items-center justify-center shadow-lg">
+        <div className="max-w-md w-full bg-white dark:bg-slate-900 rounded-2xl p-8 text-center shadow-2xl shadow-slate-900/10 dark:shadow-black/50 flex flex-col items-center gap-5">
+          <div className="h-16 w-16 bg-amber-50 dark:bg-amber-950/20 text-amber-500 rounded-3xl flex items-center justify-center shadow-lg">
             <Lock className="h-8 w-8 animate-pulse" />
           </div>
           <div className="flex flex-col gap-2">
@@ -257,7 +257,7 @@ export const OrgPublicPage: React.FC = () => {
       {/* Quick alert */}
       {successMsg && (
         <div className="max-w-4xl mx-auto px-4 mt-4">
-          <div className="p-3 bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-semibold rounded-lg flex items-center gap-2">
+          <div className="p-3 bg-emerald-50 text-xs text-emerald-800 font-semibold rounded-lg flex items-center gap-2 shadow-sm">
             <Check className="h-4.5 w-4.5" />
             {successMsg}
           </div>
@@ -298,7 +298,7 @@ export const OrgPublicPage: React.FC = () => {
                     {description}
                   </p>
                   {org.mission && (
-                    <div className="mt-4 p-4 bg-emerald-50/70 dark:bg-emerald-950/20 rounded-xl border border-emerald-200/60 dark:border-emerald-900/40">
+                    <div className="mt-4 p-4 bg-emerald-50/70 dark:bg-emerald-950/20 rounded-xl shadow-xs">
                       <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-400 uppercase tracking-wider block font-display">
                         Mission Statement
                       </span>
@@ -308,7 +308,7 @@ export const OrgPublicPage: React.FC = () => {
                     </div>
                   )}
                   {org.vision && (
-                    <div className="mt-3.5 p-4 bg-amber-50/70 dark:bg-amber-950/20 rounded-xl border border-amber-200/60 dark:border-amber-900/40">
+                    <div className="mt-3.5 p-4 bg-amber-50/70 dark:bg-amber-950/20 rounded-xl shadow-xs">
                       <span className="text-[10px] font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider block font-display">
                         Vision Statement
                       </span>
@@ -400,7 +400,7 @@ export const OrgPublicPage: React.FC = () => {
                 </Card>
 
                 {org.donations_enabled && (
-                  <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm border border-amber-400/30 text-center flex flex-col items-center gap-3">
+                  <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-xl shadow-amber-950/20 text-center flex flex-col items-center gap-3">
                     <Heart className="h-8 w-8 text-amber-100 fill-amber-200" />
                     <div>
                       <h4 className="font-bold text-sm text-white">Fuel the Workspace</h4>
