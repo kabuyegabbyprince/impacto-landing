@@ -7,7 +7,6 @@ import {
   Globe,
   LayoutDashboard,
   ShieldCheck,
-  Sparkles,
   UserCheck,
   Wallet,
 } from 'lucide-react';
@@ -82,15 +81,12 @@ export const GoLiveStepsSection: React.FC = () => {
       id="how-it-works"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="min-h-[100dvh] flex flex-col justify-center pt-18 pb-8 bg-[#F8FAFC] dark:bg-slate-950 px-6 overflow-x-clip"
+      className="min-h-[100dvh] flex flex-col justify-center pt-20 pb-10 bg-[#F8FAFC] dark:bg-slate-950 px-4 sm:px-6 overflow-x-clip"
     >
       <div className="max-w-5xl mx-auto w-full">
         {/* Centered Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <p className="text-xs font-semibold text-[#156c45] dark:text-emerald-400">
-            {t('landing.steps_kicker')}
-          </p>
-          <h2 className="mt-1.5 font-display font-extrabold text-2xl sm:text-3xl text-slate-950 dark:text-white tracking-tight text-balance">
+        <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-8">
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 dark:text-white tracking-tight text-balance">
             {sectionHeading}
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
@@ -317,7 +313,7 @@ export const GoLiveStepsSection: React.FC = () => {
                       {[
                         { icon: UserCheck, label: 'Members & Roles', val: 'Ready to invite' },
                         { icon: Wallet, label: 'MoMo Ledger', val: 'MTN & Airtel' },
-                        { icon: Sparkles, label: 'Public Page', val: '@kigali-coffee' },
+                        { icon: Globe, label: 'Public Page', val: '@kigali-coffee' },
                       ].map((tile, i) => {
                         const TileIcon = tile.icon;
                         return (

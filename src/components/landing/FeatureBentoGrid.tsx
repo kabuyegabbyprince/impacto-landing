@@ -676,7 +676,7 @@ export const FeatureBentoGrid: React.FC = () => {
   return (
     <section
       id="solutions"
-      className="min-h-[100dvh] flex flex-col justify-center pt-18 pb-6 bg-white dark:bg-slate-900 px-6 overflow-hidden"
+      className="min-h-[100dvh] flex flex-col justify-center pt-20 pb-10 bg-white dark:bg-slate-900 px-4 sm:px-6 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto w-full">
         {/* Centered Header Matching Hero, Pricing & FAQs */}
@@ -850,9 +850,6 @@ export const FeatureBentoGrid: React.FC = () => {
                         <ActiveIcon className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-[11px] font-mono font-bold text-[#156c45] dark:text-emerald-400 truncate">
-                          {String(activeIndex + 1).padStart(2, '0')} / {String(solutions.length).padStart(2, '0')} · {active.kicker}
-                        </p>
                         <h3 className="font-display font-extrabold text-lg sm:text-xl text-slate-950 dark:text-white truncate">
                           {active.title}
                         </h3>
@@ -940,8 +937,8 @@ export const FeatureBentoGrid: React.FC = () => {
           </div>
         </div>
 
-        {/* Sleek Coverflow Quick-Jump Dock Below Stage (Shadow Highlighted, Zero Borders) */}
-        <div className="max-w-5xl mx-auto mt-6 flex flex-wrap items-center justify-center gap-2">
+        {/* Sleek Coverflow Quick-Jump Dock Below Stage (Swipeable on Mobile, Centered on Desktop) */}
+        <div className="max-w-5xl mx-auto mt-5 sm:mt-6 flex overflow-x-auto sm:flex-wrap sm:justify-center items-center gap-2 pb-1 -mx-4 px-4 sm:mx-auto sm:px-0 no-scrollbar">
           {solutions.map((item, idx) => {
             const Icon = item.icon;
             const isSelected = idx === activeIndex;
@@ -951,9 +948,9 @@ export const FeatureBentoGrid: React.FC = () => {
                 id={item.id}
                 type="button"
                 onClick={() => selectIndex(idx)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all duration-200 flex items-center gap-2 cursor-pointer shrink-0 whitespace-nowrap ${
                   isSelected
-                    ? 'bg-white dark:bg-slate-800 text-[#156c45] dark:text-emerald-400 shadow-lg shadow-slate-900/12 dark:shadow-black/55 scale-[1.03]'
+                    ? 'bg-white dark:bg-slate-800 text-[#156c45] dark:text-emerald-400 shadow-lg shadow-slate-900/12 dark:shadow-black/55 sm:scale-[1.03]'
                     : 'bg-slate-100/80 dark:bg-slate-950/80 text-slate-600 dark:text-slate-400 shadow-2xs hover:bg-white dark:hover:bg-slate-900 hover:text-slate-950 dark:hover:text-white hover:shadow-md'
                 }`}
               >

@@ -24,7 +24,7 @@ export const CONFIG = {
     BASE_URL: 'https://impacto.rw/',
     PUBLIC_PORTAL_DOMAIN: 'app.impacto.rw',
     SIGN_IN_URL: 'https://app.impacto.rw/',
-    SIGN_UP_URL: 'https://app.impacto.rw/',
+    SIGN_UP_URL: 'https://app.impacto.rw/register',
     DASHBOARD_URL: 'https://app.impacto.rw/',
   },
 

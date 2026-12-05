@@ -345,6 +345,6 @@ export const Tabs: React.FC<TabsProps> = ({ tabs, active, onChange }) => {
 };
 
 export function getLucideIcon(name: string, props: any = {}) {
-  const IconComponent = (LucideIcons as any)[name] || LucideIcons.Sparkles;
+  const IconComponent = (LucideIcons as any)[name] || LucideIcons.Layers;
   return <IconComponent {...props} />;
 }

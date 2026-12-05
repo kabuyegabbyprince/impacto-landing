@@ -119,7 +119,7 @@ export const FaqsSection: React.FC<FaqsSectionProps> = ({ onOpenContact }) => {
   return (
     <section
       id="faqs"
-      className="min-h-[100dvh] flex flex-col justify-center pt-18 pb-8 bg-white dark:bg-slate-900 px-6"
+      className="min-h-[100dvh] flex flex-col justify-center pt-20 pb-10 bg-white dark:bg-slate-900 px-4 sm:px-6"
     >
       <div className="max-w-4xl mx-auto w-full">
         <div className="text-center max-w-xl mx-auto mb-7 select-none">

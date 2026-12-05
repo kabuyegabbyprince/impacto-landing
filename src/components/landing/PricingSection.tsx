@@ -28,7 +28,7 @@ export const PricingSection: React.FC = () => {
   return (
     <section
       id="pricing"
-      className="min-h-[100dvh] flex flex-col justify-center pt-18 pb-8 bg-white dark:bg-slate-900 px-6"
+      className="min-h-[100dvh] flex flex-col justify-center pt-20 pb-10 bg-white dark:bg-slate-900 px-4 sm:px-6"
     >
       <div className="max-w-6xl mx-auto w-full">
         {/* Section Header */}
