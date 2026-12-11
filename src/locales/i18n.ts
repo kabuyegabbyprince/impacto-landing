@@ -11,7 +11,7 @@ const resources = {
         nav_faqs: 'FAQs',
         nav_verify: 'Verify',
         nav_get_started: 'Register Organization',
-        title: 'Empower Rwandan Cooperatives & Communities',
+        title: 'Empower Rwandan Cooperatives, NGOs & Communities',
         tagline:
           'Manage members, MTN MoMo & Airtel dues, tasks, and public portals in one workspace.',
         cta_start: 'Create Free Workspace',
@@ -58,7 +58,7 @@ const resources = {
         nav_faqs: 'FAQ',
         nav_verify: 'Vérifier',
         nav_get_started: 'Créer un espace',
-        title: 'Autonomiser les Coopératives et Associations au Rwanda',
+        title: 'Autonomiser les Coopératives, ONG et Associations au Rwanda',
         tagline:
           'Gérez membres, cotisations MTN MoMo & Airtel, tâches et portail public au même endroit.',
         cta_start: 'Créer un Espace Gratuit',
@@ -106,7 +106,7 @@ const resources = {
         nav_faqs: 'Ibibazo',
         nav_verify: 'Emeza',
         nav_get_started: 'Fungura Umuryango',
-        title: "Guteza Imbere Amakoperative n'Imiryango mu Rwanda",
+        title: "Guteza Imbere Amakoperative, NGOs n'Imiryango mu Rwanda",
         tagline:
           'Cunga abanyamuryango, imisanzu ya MTN MoMo na Airtel, imirimo, n’urubuga rusange hamwe.',
         cta_start: 'Fungura Umuryango ku Buntu',

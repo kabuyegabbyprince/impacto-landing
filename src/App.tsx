@@ -83,7 +83,7 @@ export function App() {
   useMobileViewport();
   return (
     <ErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
           {/* Main Discovery and Landing Home */}
           <Route path="/" element={<LandingPage />} />
