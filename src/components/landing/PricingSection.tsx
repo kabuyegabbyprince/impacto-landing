@@ -180,7 +180,7 @@ export const PricingSection: React.FC = () => {
 
               <div className="mt-2.5 flex items-baseline gap-1.5">
                 <span className="text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight tabular-nums">
-                  $10
+                  {formatAmount(convertToRWF(10, 'USD'), 'RWF')}
                 </span>
                 <span className="text-xs font-medium text-slate-500">
                   {isRw ? '/ ukwezi' : isFr ? '/ mois' : '/ month'}
@@ -188,8 +188,7 @@ export const PricingSection: React.FC = () => {
               </div>
 
               <p className="text-[11px] text-[#156c45] dark:text-emerald-400 font-mono tabular-nums mt-0.5 font-medium">
-                {formatAmount(convertToRWF(10, 'USD'), activeCurrency)} ·{' '}
-                {formatAmount(convertToRWF(10, 'USD'), 'USD')}
+                $10 / month
               </p>
 
               {/* Limits */}
@@ -308,7 +307,7 @@ export const PricingSection: React.FC = () => {
 
               <div className="mt-2.5 flex items-baseline gap-1.5">
                 <span className="text-3xl font-extrabold text-white tracking-tight tabular-nums">
-                  $25
+                  {formatAmount(convertToRWF(25, 'USD'), 'RWF')}
                 </span>
                 <span className="text-xs font-medium text-slate-400">
                   {isRw ? '/ ukwezi' : isFr ? '/ mois' : '/ month'}
@@ -316,8 +315,7 @@ export const PricingSection: React.FC = () => {
               </div>
 
               <p className="text-[11px] text-amber-400 font-mono tabular-nums mt-0.5 font-medium">
-                {formatAmount(convertToRWF(25, 'USD'), activeCurrency)} ·{' '}
-                {formatAmount(convertToRWF(25, 'USD'), 'USD')}
+                $25 / month
               </p>
 
               {/* Limits */}
